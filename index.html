@@ -81,7 +81,7 @@ viewSwitch.querySelectorAll('button').forEach(button => {
 });
 const demo = document.querySelector('iframe');
 const bytes = Uint8Array.from(atob(document.querySelector('#demo-source').textContent.trim()), character => character.charCodeAt(0));
-demo.src = URL.createObjectURL(new Blob([bytes], {type:'text/html;charset=utf-8'}));
+demo.srcdoc = new TextDecoder().decode(bytes);
 </script>
 </body>
 </html>
