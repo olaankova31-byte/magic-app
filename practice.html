@@ -232,6 +232,8 @@ const openingStage = deck.closest('main');
 let openingStarted = false;
 let openingReady = false;
 const mobileTelegram = /(?:^#|&)tgWebAppPlatform=(?:ios|android|android_x)(?:&|$)/i.test(location.hash);
+const storyParams = new URLSearchParams(location.search).getAll('tgWebAppStartParam');
+const storyCard = storyParams.length === 1 ? new Map([['story_star', 0], ['story_moon', 1], ['story_sun', 2]]).get(storyParams[0]) : undefined;
 let viewportReady = !mobileTelegram;
 let mediaReady = false;
 function finishOpening() {
@@ -239,12 +241,15 @@ function finishOpening() {
   openingReady = true;
   openingStage.classList.remove('intro-pending','intro-running');
   openingStage.classList.add('intro-ready');
-  buttons.forEach(button => { button.disabled = false; });
+  if (storyCard !== undefined) reveal(storyCard, false, true);
+  else buttons.forEach(button => { button.disabled = false; });
 }
 function queueOpening() {
   if (openingStarted || openingReady) return;
   if (reducedMotion.matches) { finishOpening(); return; }
-  if (!viewportReady || !mediaReady || document.visibilityState === 'hidden') return;
+  if (!viewportReady || document.visibilityState === 'hidden') return;
+  if (storyCard !== undefined) { finishOpening(); return; }
+  if (!mediaReady) return;
   openingStarted = true;
   requestAnimationFrame(() => requestAnimationFrame(() => {
     if (reducedMotion.matches) { finishOpening(); return; }
@@ -257,7 +262,7 @@ openingStage.querySelector('.intro-glow').addEventListener('animationend', event
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') queueOpening(); });
 reducedMotion.addEventListener?.('change', event => { if (event.matches) finishOpening(); });
 
-function reveal(index, keyboard) {
+function reveal(index, keyboard, fromStory = false) {
   if (selected || !openingReady) return;
   selected = true;
   buttons.forEach((button, position) => {
@@ -269,12 +274,14 @@ function reveal(index, keyboard) {
   result.querySelector('.reading').textContent = card.reading;
   result.querySelector('.question').textContent = card.question;
   guide.hidden = true;
-  setTimeout(() => {
+  function showResult() {
     result.hidden = false;
     deck.closest('main').classList.add('is-result');
     title.classList.toggle('keyboard-focus', keyboard);
     title.focus({preventScroll:true});
-  }, reducedMotion.matches ? 0 : 710);
+  }
+  if (fromStory) showResult();
+  else setTimeout(showResult, reducedMotion.matches ? 0 : 710);
 }
 
 
@@ -412,6 +419,7 @@ if (reducedMotion.matches) {
   backgroundVideo.addEventListener('playing', allowOpeningAfterMedia, {once:true});
   if (!backgroundVideo.paused && backgroundVideo.readyState >= 2) allowOpeningAfterMedia();
   setTimeout(allowOpeningAfterMedia, 490);
+  queueOpening();
 }
 </script>
 </body>
