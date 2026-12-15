@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Луна · тест Google Sheets</title>
+<style>
+:root{color-scheme:dark;background:#100b1b;color:#f8edff;font:16px/1.5 system-ui,sans-serif}
+*,*:before,*:after{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 22%,#33204a,#150e23 52%,#100b1b)}
+main{max-width:460px;margin:auto;padding:max(20px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:14px}
+small{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;text-align:center;color:#e3c9f0}
+.art{width:clamp(92px,17vh,155px);aspect-ratio:320/526;display:grid;place-items:center;overflow:hidden;border:1px solid #c49a63;border-radius:8px;box-shadow:0 0 34px #9760ba40;background:radial-gradient(ellipse,#553569,#241736 66%)}
+.art img{display:block;width:100%;height:100%;object-fit:cover}.art span{font-size:clamp(44px,9vh,76px);color:#f4d8a4}
+.copy{width:100%;text-align:center;background:#20142eef;border:1px solid #d5ace73d;border-radius:16px;padding:clamp(12px,4vw,24px);overflow-wrap:anywhere}
+h1{margin:0;font:500 clamp(26px,8vw,34px)/1.12 Georgia,serif}p{margin:.65em 0;white-space:pre-line}.question{color:#f0d7fa;font-weight:600}
+button{font:600 .88rem/1.25 system-ui,sans-serif;max-width:100%;border:0;border-radius:999px;padding:10px 15px}
+.consult{margin-top:5px;color:#271735;background:#e6c6ee;opacity:1}.refresh{cursor:pointer;color:#f6eafa;background:#39244d}.refresh:disabled{opacity:.6}
+footer{display:grid;justify-items:center;gap:6px;max-width:100%;text-align:center}#source{margin:0;color:#d7c0e0;font-size:.78rem}
+</style></head>
+<body><main>
+<small>Тест одной карты</small>
+<div class="art"><span id="art-fallback" aria-hidden="true">☾</span><img id="art" alt="" referrerpolicy="no-referrer" hidden></div>
+<section class="copy" aria-labelledby="card-title">
+<h1 id="card-title">Луна</h1>
+<p id="reading">Задержи взгляд на Луне. Вспомни ситуацию, в которой ты снова поступила привычным для себя образом.</p>
+<p id="question" class="question">Знакома ли мне эта реакция по семейным историям?</p>
+<button type="button" class="consult" disabled>Хочу личный разбор</button>
+</section>
+<footer><p id="source" role="status">Проверяем Google Sheets…</p><button id="refresh" type="button" class="refresh">Обновить из таблицы</button></footer>
+</main><script>
+const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRmdVcTSE1JK4lzcle_iSaBC3cI4VLKhL_zTLELm8-GZ8keBotTfwo3OBtj5yD5XDuBOodhGIWTbAlg/pub?gid=0&single=true&output=csv";
+const FALLBACK = Object.freeze({title:'Луна', text:'Задержи взгляд на Луне. Вспомни ситуацию, в которой ты снова поступила привычным для себя образом.', question:'Знакома ли мне эта реакция по семейным историям?', image:''});
+
+function parseCsv(s) {
+  s = s.replace(/^\uFEFF/, '');
+  const rows = [];
+  let row = [], cell = '', quoted = false, closed = false;
+  const pushCell = () => { row.push(cell); cell = ''; closed = false; };
+  const pushRow = () => { pushCell(); if (row.some(Boolean)) rows.push(row); row = []; };
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    if (quoted) {
+      if (ch === '"' && s[i+1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') { quoted = false; closed = true; }
+      else cell += ch;
+    } else if (ch === ',') pushCell();
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && s[i+1] === '\n') i++;
+      pushRow();
+    } else if (ch === '"' && !cell && !closed) quoted = true;
+    else if (closed || ch === '"') throw new Error('Bad CSV field');
+    else cell += ch;
+  }
+  if (quoted) throw new Error('Unclosed CSV field');
+  if (cell || row.length || closed) pushRow();
+  return rows;
+}
+
+function safeImage(s) {
+  try {
+    const url = new URL(s);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
+  } catch { return ''; }
+}
+
+function readMoon(csv) {
+  const [header, ...records] = parseCsv(csv);
+  if (!header) throw new Error('Empty CSV');
+  const cols = header.map(x => x.trim().toLowerCase());
+  const keys = ['id','title','text','question','image'];
+  if (!keys.every(k => cols.includes(k) && cols.indexOf(k) === cols.lastIndexOf(k))) throw new Error('Missing or duplicated headers');
+  const moons = records.filter(r => r[cols.indexOf('id')]?.trim() === 'moon');
+  if (moons.length !== 1) throw new Error('Expected one moon row');
+  const row = moons[0];
+  const val = k => row[cols.indexOf(k)]?.trim() || '';
+  const out = {title:val('title'), text:val('text'), question:val('question'), image:safeImage(val('image'))};
+  if (!out.title || !out.text || !out.question || out.title.length > 100 || out.text.length > 500 || out.question.length > 240) throw new Error('Missing or oversized card content');
+  return out;
+}
+
+async function fetchMoon(fetcher = fetch) {
+  const control = new AbortController();
+  const timer = setTimeout(() => control.abort(), 6500);
+  try {
+    const response = await fetcher(CSV_URL, {mode:'cors', credentials:'omit', cache:'no-store', referrerPolicy:'no-referrer', signal:control.signal});
+    if (!response.ok) throw new Error('Sheet unavailable');
+    const csv = await response.text();
+    if (csv.length > 100000) throw new Error('CSV too large');
+    return {card:readMoon(csv), source:'sheet'};
+  } catch { return {card:FALLBACK, source:'fallback'}; }
+  finally { clearTimeout(timer); }
+}
+
+const field = id => document.getElementById(id);
+const art = field('art');
+const artFallback = field('art-fallback');
+let renderId = 0;
+function render(card) {
+  field('card-title').textContent = card.title;
+  field('reading').textContent = card.text;
+  field('question').textContent = card.question;
+  artFallback.hidden = false;
+  art.hidden = true;
+  const id = ++renderId;
+  art.removeAttribute('src');
+  if (card.image) {
+    art.onload = () => { if (id === renderId) { art.hidden = false; artFallback.hidden = true; } };
+    art.onerror = () => { if (id === renderId) { art.hidden = true; artFallback.hidden = false; } };
+    art.src = card.image;
+  }
+}
+
+async function refresh() {
+  const btn = field('refresh');
+  const state = field('source');
+  btn.disabled = true;
+  state.dataset.source = 'loading';
+  state.textContent = 'Проверяем Google Sheets…';
+  const {card,source} = await fetchMoon();
+  render(card);
+  state.dataset.source = source;
+  state.textContent = source === 'sheet' ? 'Данные из Google Sheets' : 'Таблица недоступна или заполнена с ошибкой. Показан запасной вариант.';
+  btn.disabled = false;
+}
+
+field('refresh').addEventListener('click',refresh);
+refresh();
+</script></body></html>
