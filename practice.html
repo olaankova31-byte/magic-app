@@ -95,7 +95,7 @@ h1{font-size:clamp(29px,9vw,54px);line-height:1.04;letter-spacing:-.05em;text-sh
 @keyframes gesture{0%{opacity:0}18%,39%{opacity:1}59%,100%{opacity:0}}
 @keyframes release{0%{transform:translate(6%,-8%)}36%{transform:none}65%,100%{transform:translate(18%,-30%) rotate(9deg)}}
 @keyframes lower{0%{transform:translate(-5%,10%)}36%{transform:none}65%,100%{transform:translate(-18%,26%) rotate(-7deg)}}
-body{background:#100c20}#sky,.hands,.sigil{display:none}main{width:min(100%,57.14svh);height:100svh;min-height:0;margin:auto;padding:0;display:block;isolation:isolate;overflow:hidden;background:#221534}.scene,.clouds{position:absolute;inset:0;background-size:100% 100%;z-index:-3}.clouds{z-index:-2;mask-image:linear-gradient(black 3%,#000a 20%,transparent 34%,transparent 62%,black 78%,transparent 91%);animation:cloudflow 9s ease-in-out infinite alternate}.scene:after{content:'';position:absolute;inset:0;background:linear-gradient(#160b2440,transparent 35%,transparent 65%,#11091fd9)}@keyframes cloudflow{from{transform:scale(1.015) translate(-.5%,0)}to{transform:scale(1.065) translate(.9%,-1%)}}h1{position:absolute;top:7%;width:100%;font-size:clamp(34px,6svh,64px)}.intro{position:absolute;top:14%;width:100%;padding:0 12px;font-size:15px}.deck{position:absolute;top:39.6%;left:5.7%;width:85%;height:22%;padding:0;gap:6.5%;align-items:stretch}.card{aspect-ratio:auto;height:100%}.back img{object-fit:fill;border-radius:4px}.back:before,.back:after{display:none}.face{border-radius:5px}.guide{position:absolute;top:77%;width:100%;padding:0 12px;text-shadow:0 1px 5px black}.result{position:absolute;bottom:2%;left:3%;width:94%;padding:12px;max-height:37%;overflow:auto}.result p{font-size:14px}.result h2{font-size:25px}.photo-load{position:absolute;top:32%;left:6%;width:88%;padding:24px;background:#231732;z-index:8;border-radius:14px}.photo-load input{max-width:100%;margin-top:12px}.deck.entering .card:nth-of-type(1){--stack:122%}.deck.entering .card:nth-of-type(3){--stack:-122%}.spark{position:absolute;pointer-events:none;color:#f5dcff;text-shadow:0 0 9px #ce95ff;animation:twinkle 4s infinite alternate ease-in-out}@keyframes twinkle{0%{opacity:.04;transform:translateY(3px) scale(.5)}100%{opacity:.92;transform:translateY(-5px) scale(1.1)}}
+body{background:#100c20}#sky,.hands,.sigil{display:none}main{width:min(100%,57.14svh);height:100svh;min-height:0;margin:auto;padding:0;display:block;isolation:isolate;overflow:hidden;background:#221534}.scene,.clouds{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-3}.clouds{z-index:-2;mask-image:linear-gradient(black 3%,#000a 20%,transparent 34%,transparent 62%,black 78%,transparent 91%);animation:cloudflow 9s ease-in-out infinite alternate}.scene:after{content:'';position:absolute;inset:0;background:linear-gradient(#160b2440,transparent 35%,transparent 65%,#11091fd9)}@keyframes cloudflow{from{transform:scale(1.015) translate(-.5%,0)}to{transform:scale(1.065) translate(.9%,-1%)}}h1{position:absolute;top:7%;width:100%;font-size:clamp(34px,6svh,64px)}.intro{position:absolute;top:14%;width:100%;padding:0 12px;font-size:15px}.deck{position:absolute;top:39.6%;left:5.7%;width:85%;height:22%;padding:0;gap:6.5%;align-items:stretch}.card{aspect-ratio:auto;height:100%}.back img{object-fit:fill;border-radius:4px}.back:before,.back:after{display:none}.face{border-radius:5px}.guide{position:absolute;top:77%;width:100%;padding:0 12px;text-shadow:0 1px 5px black}.result{position:absolute;bottom:2%;left:3%;width:94%;padding:12px;max-height:37%;overflow:auto}.result p{font-size:14px}.result h2{font-size:25px}.photo-load{position:absolute;top:32%;left:6%;width:88%;padding:24px;background:#231732;z-index:8;border-radius:14px}.photo-load input{max-width:100%;margin-top:12px}.deck.entering .card:nth-of-type(1){--stack:122%}.deck.entering .card:nth-of-type(3){--stack:-122%}.spark{position:absolute;pointer-events:none;color:#f5dcff;text-shadow:0 0 9px #ce95ff;animation:twinkle 4s infinite alternate ease-in-out}@keyframes twinkle{0%{opacity:.04;transform:translateY(3px) scale(.5)}100%{opacity:.92;transform:translateY(-5px) scale(1.1)}}
 .scene-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:-2;opacity:0}
 main.has-video .scene-video{opacity:1}
 main.has-video .clouds{visibility:hidden}
@@ -109,15 +109,15 @@ main.has-video:before{content:"";position:absolute;inset:0;pointer-events:none;z
 .card:nth-of-type(2) .back{border-color:#bccaef}
 .card:nth-of-type(3) .back{border-color:#f8cc93}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-main.has-video .deck{top:32.7%;left:5%;width:89%;height:27%;gap:3%;grid-template-columns:1fr 1.24fr 1fr}
-main.has-video .card:first-of-type,main.has-video .card:last-of-type{height:83%;align-self:center}
-main.has-video .card:first-of-type .inner{rotate:-7deg}
-main.has-video .card:last-of-type .inner{rotate:7deg}
-main.has-video .card:nth-of-type(2){rotate:6deg}
-main.has-video .card:nth-of-type(2) .back{opacity:0}
-main.has-video .card .face{border-color:#c49a63}
-main.has-video .card .back{box-shadow:0 0 23px #dca35d50,0 6px 25px #100920bc}
-main.has-video .card .front{background:radial-gradient(ellipse at center,#3d2e56,#130e26 72%);color:#f7d8ac}
+main .deck{top:32.7%;left:5%;width:89%;height:27%;gap:3%;grid-template-columns:1fr 1.24fr 1fr}
+main .card:first-of-type,main .card:last-of-type{height:83%;align-self:center}
+main .card:first-of-type .inner{rotate:-7deg}
+main .card:last-of-type .inner{rotate:7deg}
+main .card:nth-of-type(2){rotate:6deg}
+main:is(.has-video,.has-poster) .card:nth-of-type(2) .back{opacity:0}
+main .card .face{border-color:#c49a63}
+main .card .back{box-shadow:0 0 23px #dca35d50,0 6px 25px #100920bc}
+main .card .front{background:radial-gradient(ellipse at center,#3d2e56,#130e26 72%);color:#f7d8ac}
 main.has-video .deck.entering .card:nth-of-type(1){--stack:128%}
 main.has-video .deck.entering .card:nth-of-type(3){--stack:-128%}
 @media (prefers-reduced-motion:reduce){main.has-video .spark{animation:none}}
@@ -155,18 +155,23 @@ main.intro-running .card:not(:disabled):hover{transform:none}
 .intro-glow{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(ellipse 32% 15% at 50% 46%,#f8e6ff 0%,#d292ffcf 16%,#9c50ff8c 43%,#6528b838 68%,transparent 100%),radial-gradient(ellipse 54% 26% at 50% 46%,#a957ff6b 0%,#7642c042 38%,transparent 82%);mix-blend-mode:screen;transform-origin:50% 46%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .intro-shade{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:#10071f}
 main.intro-pending .intro-shade{opacity:.3}
-main.intro-running .intro-shade{animation:intro-unveil 1.15s ease-out both}
-main.intro-running .intro-glow{animation:intro-glimmer 2.25s ease-in-out both}
-main.intro-running .card:first-of-type{--intro-stack:120%;animation:intro-fan 2.25s cubic-bezier(.27,.75,.32,1) both}
-main.intro-running .card:last-of-type{--intro-stack:-120%;animation:intro-fan 2.25s cubic-bezier(.27,.75,.32,1) both}
-main.intro-running .card:nth-of-type(2){animation:intro-center 2.25s ease-out both}
+main.intro-running .intro-shade{animation:intro-unveil 1.8s ease-out both}
+main.intro-running .intro-glow{animation:intro-glimmer 3.35s ease-in-out both}
+main.intro-running .card:first-of-type{--intro-stack:120%;animation:intro-fan 3.35s cubic-bezier(.27,.75,.32,1) both}
+main.intro-running .card:last-of-type{--intro-stack:-120%;animation:intro-fan 3.35s cubic-bezier(.27,.75,.32,1) both}
+main.intro-running .card:nth-of-type(2){animation:intro-center 3.35s ease-out both}
 main.intro-ready .practice-heading,main.intro-ready .guide{animation:intro-copy .28s ease-out both}
 @keyframes intro-unveil{0%{opacity:.3}100%{opacity:0}}
-@keyframes intro-glimmer{0%{opacity:0;transform:scale(.62)}25%{opacity:.95;transform:scale(.93)}40%{opacity:1;transform:scale(1.05)}70%{opacity:.48;transform:scale(1.18)}100%{opacity:0;transform:scale(1.25)}}
-@keyframes intro-fan{0%,32%{opacity:0;transform:translateX(var(--intro-stack)) scale(.82)}45%{opacity:1;transform:translateX(var(--intro-stack)) scale(.88)}88%,100%{opacity:1;transform:none}}
+@keyframes intro-glimmer{0%{opacity:0;transform:scale(.58)}25%{opacity:.85;transform:scale(.9)}47%{opacity:1;transform:scale(1.04)}64%{opacity:.78;transform:scale(1.12)}100%{opacity:0;transform:scale(1.25)}}
+@keyframes intro-fan{0%,38%{opacity:0;transform:translateX(var(--intro-stack)) scale(.84)}50%{opacity:1;transform:translateX(var(--intro-stack)) scale(.89)}90%,100%{opacity:1;transform:none}}
 @keyframes intro-center{0%,16%{opacity:0;transform:scale(.82)}50%,100%{opacity:1;transform:none}}
 @keyframes intro-copy{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){main.intro-pending .practice-heading,main.intro-pending .guide{visibility:visible;opacity:1}main.intro-pending .card{opacity:1}main.intro-pending .intro-shade{opacity:0}}
+html.telegram-mobile main{height:var(--telegram-height,100dvh)}
+@media(max-width:540px) and (orientation:portrait){
+  main:not(.is-result) .deck{grid-template-rows:minmax(0,1fr)}
+  main:not(.is-result) .card:first-of-type,main:not(.is-result) .card:last-of-type{width:100%;max-width:24svh;height:auto;aspect-ratio:320 / 526;justify-self:center;align-self:center}
+}
 </style>
 </head>
 <body>
@@ -226,6 +231,9 @@ const buttons = cards.map((card, index) => {
 const openingStage = deck.closest('main');
 let openingStarted = false;
 let openingReady = false;
+const mobileTelegram = /(?:^#|&)tgWebAppPlatform=(?:ios|android|android_x)(?:&|$)/i.test(location.hash);
+let viewportReady = !mobileTelegram;
+let mediaReady = false;
 function finishOpening() {
   if (openingReady) return;
   openingReady = true;
@@ -236,12 +244,12 @@ function finishOpening() {
 function queueOpening() {
   if (openingStarted || openingReady) return;
   if (reducedMotion.matches) { finishOpening(); return; }
-  if (document.visibilityState === 'hidden') return;
+  if (!viewportReady || !mediaReady || document.visibilityState === 'hidden') return;
   openingStarted = true;
   requestAnimationFrame(() => requestAnimationFrame(() => {
     if (reducedMotion.matches) { finishOpening(); return; }
     openingStage.classList.add('intro-running');
-    setTimeout(finishOpening, 2300);
+    setTimeout(finishOpening, 3440);
   }));
 }
 openingStage.querySelector('.intro-shade').addEventListener('animationend', event => { if (event.animationName === 'intro-unveil') event.currentTarget.style.opacity = '0'; });
@@ -331,6 +339,7 @@ function showPhoto() {
   const url = 'url("' + sceneImage.src + '")';
   scene.style.backgroundImage = url;
   clouds.style.backgroundImage = url;
+  openingStage.classList.add('has-poster');
 
 
 }
@@ -369,11 +378,40 @@ videoControl.querySelector('input').addEventListener('change', event => {
     videoStatus.textContent = 'Браузер не смог воспроизвести это видео.';
   });
 });
-if (reducedMotion.matches) finishOpening();
-else {
-  backgroundVideo.addEventListener('playing', queueOpening, {once:true});
-  if (!backgroundVideo.paused && backgroundVideo.readyState >= 2) queueOpening();
-  setTimeout(queueOpening, 500);
+function allowOpeningAfterViewport() { viewportReady = true; queueOpening(); }
+function allowOpeningAfterMedia() { mediaReady = true; queueOpening(); }
+if (mobileTelegram) {
+  document.documentElement.classList.add('telegram-mobile');
+  const bridge = document.createElement('script');
+  bridge.async = true;
+  bridge.src = 'https://telegram.org/js/telegram-web-app.js';
+  bridge.addEventListener('load', () => {
+    const app = window.Telegram?.WebApp;
+    if (!app) { allowOpeningAfterViewport(); return; }
+    function syncHeight(event) {
+      if (event && !event.isStateStable) return;
+      if (!app.isExpanded) return;
+      const height = Math.min(Number(app.viewportStableHeight), window.innerHeight);
+      if (height > 0) document.documentElement.style.setProperty('--telegram-height', height+'px');
+      allowOpeningAfterViewport();
+    }
+    app.onEvent('viewportChanged', syncHeight);
+    window.addEventListener('resize', () => syncHeight());
+    app.expand();
+    app.ready();
+    syncHeight();
+  }, {once:true});
+  bridge.addEventListener('error', allowOpeningAfterViewport, {once:true});
+  document.head.append(bridge);
+  setTimeout(allowOpeningAfterViewport, 1450);
+}
+if (reducedMotion.matches) {
+  backgroundVideo.pause();
+  finishOpening();
+} else {
+  backgroundVideo.addEventListener('playing', allowOpeningAfterMedia, {once:true});
+  if (!backgroundVideo.paused && backgroundVideo.readyState >= 2) allowOpeningAfterMedia();
+  setTimeout(allowOpeningAfterMedia, 490);
 }
 </script>
 </body>
